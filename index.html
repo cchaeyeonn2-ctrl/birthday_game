@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday GAYEON</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: black;
+      overflow: hidden;
+    }
+
+    #scene {
+      width: 100vw;
+      height: 100vh;
+      background-size: contain; /* 짤림 방지 */
+      background-repeat: no-repeat;
+      background-position: center;
+      cursor: pointer;
+      transition: background-image 0.6s ease;
+      background-color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scene" style="background-image: url('scene1.jpg');"></div>
+
+  <!-- 배경음악 파일 -->
+  <audio id="bgm" src="sano.mp3" loop></audio>
+
+  <script>
+    const scenes = [
+      'scene1.jpg',
+      'scene2.jpg',
+      'scene3.jpg',
+      'scene4.jpg',
+      'scene5.jpg',
+      'scene6.jpg',
+      'scene7.jpg',
+      'scene8.jpg',
+      'scene9.jpg',
+      'scene10.jpg',
+      'scene11.jpg'
+    ];
+
+    let index = 0;
+    const scene = document.getElementById('scene');
+    const bgm = document.getElementById('bgm');
+
+    document.body.addEventListener('click', () => {
+      // 첫 클릭 시 배경음악 재생
+      if (bgm.paused) {
+        bgm.play().catch(() => {
+          console.log('자동재생이 차단되어 클릭 후 재생됨');
+        });
+      }
+
+      // 다음 장면으로
+      index++;
+      if (index < scenes.length) {
+        scene.style.backgroundImage = `url(${scenes[index]})`;
+      } else {
+        alert('Sano X Evelyn forever♥');
+      }
+    });
+  </script>
+
+</body>
+</html>
